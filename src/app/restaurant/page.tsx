@@ -26,7 +26,7 @@ export default function RestaurantPage() {
       if (user) {
         try {
           const profile: UserProfile | null = await userService.getUserProfile(user.uid);
-          if (profile && profile.role === 'restaurant') {
+          if (profile && profile.role === 'restaurant_owner') {
             setRestaurant({
               id: user.uid,
               restaurantName: profile.restaurantName || '',

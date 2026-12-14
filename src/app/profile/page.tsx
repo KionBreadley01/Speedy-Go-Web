@@ -70,7 +70,7 @@ export default function Profile() {
   };
 
   const getDisplayName = () => {
-    if (profile?.role === 'restaurant') {
+    if (profile?.role === 'restaurant_owner') {
       return profile.restaurantName || 'Restaurante';
     }
 
@@ -83,7 +83,7 @@ export default function Profile() {
 
   const getUserRoleLabel = () => {
     if (!profile?.role) return '';
-    return profile.role === 'restaurant' ? 'Restaurante' : 'Usuario';
+    return profile.role === 'restaurant_owner' ? 'Restaurante' : 'Usuario';
   };
 
   if (loading) {
@@ -145,7 +145,7 @@ export default function Profile() {
         </div>
 
         {/* 🔥 SOLO RESTAURANTES */}
-        {profile?.role === 'restaurant' && (
+        {profile?.role === 'restaurant_owner' && (
           <div className={styles.sectionCard}>
             <h3 className={styles.sectionTitle}>Oportunidades</h3>
             <div className={styles.listContainer}>
